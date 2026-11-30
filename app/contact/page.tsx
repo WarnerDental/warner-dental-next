@@ -9,6 +9,14 @@ import CallTextButtons from "@/components/CallTextButtons";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+const VISIT_TYPES = [
+  "Cleaning / checkup",
+  "Toothache or emergency",
+  "Cosmetic (whitening, veneers)",
+  "Braces / straightening consult",
+  "Something else",
+];
+
 const inputClass = "rounded-xl border border-black/10 px-4 py-3";
 const primaryBtn =
   "inline-flex items-center justify-center rounded-full bg-navy-900 px-6 py-3 text-sm font-medium text-white hover:bg-navy-800";
@@ -17,6 +25,7 @@ const primaryBtn =
 export default function ContactPage() {
   const [status, setStatus] = useState<Status>("idle");
   const [contactMethod, setContactMethod] = useState("Text");
+  const [visitType, setVisitType] = useState("");
 
   const handleAppointmentSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -185,28 +194,34 @@ export default function ContactPage() {
                   </label>
 
                   <fieldset className="grid gap-2 text-sm">
-                    <legend className="mb-2 font-medium">Are you a new or returning patient?</legend>
-                    <div className="flex gap-6">
-                      <label className="flex items-center gap-2">
-                        <input type="radio" name="patientType" value="New patient" defaultChecked />
-                        New
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input type="radio" name="patientType" value="Returning patient" />
-                        Returning
-                      </label>
+                    <legend className="mb-2 font-medium">What can we help you with?</legend>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {VISIT_TYPES.map((v) => (
+                        <label key={v} className="flex items-center gap-2">
+                          <input
+                            type="radio"
+                            name="visitType"
+                            value={v}
+                            checked={visitType === v}
+                            onChange={() => setVisitType(v)}
+                            required
+                          />
+                          {v}
+                        </label>
+                      ))}
                     </div>
+                    {visitType === "Something else" && (
+                      <input
+                        className={`mt-2 ${inputClass}`}
+                        type="text"
+                        name="visitOther"
+                        placeholder="Briefly, what are you looking for?"
+                        maxLength={120}
+                        aria-label="What are you looking for?"
+                        required
+                      />
+                    )}
                   </fieldset>
-
-                  <label className="grid gap-2 text-sm">
-                    <span className="font-medium">Best time to reach you</span>
-                    <select className={inputClass} name="bestTime" defaultValue="Anytime">
-                      <option>Anytime</option>
-                      <option>Morning</option>
-                      <option>Afternoon</option>
-                      <option>Evening</option>
-                    </select>
-                  </label>
 
                   <label className="grid gap-2 text-sm">
                     <span className="font-medium">
