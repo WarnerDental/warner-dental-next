@@ -224,16 +224,6 @@ export default function ContactPage() {
                   </fieldset>
 
                   <label className="grid gap-2 text-sm">
-                    <span className="font-medium">Best time to reach you</span>
-                    <select className={inputClass} name="bestTime" defaultValue="Anytime">
-                      <option>Anytime</option>
-                      <option>Morning</option>
-                      <option>Afternoon</option>
-                      <option>Evening</option>
-                    </select>
-                  </label>
-
-                  <label className="grid gap-2 text-sm">
                     <span className="font-medium">
                       Anything we should know?{" "}
                       <span className="font-normal text-navy-800">(optional)</span>

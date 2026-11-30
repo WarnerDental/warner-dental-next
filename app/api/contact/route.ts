@@ -35,7 +35,6 @@ export async function POST(req: Request) {
     visitType === "Something else" && visitOther
       ? `Something else: ${visitOther}`
       : visitType;
-  const bestTime = clean(body.bestTime, 40);
   const message = clean(body.message, 1000);
 
   if (!name || !phone || (contactMethod === "Email" && !email)) {
@@ -51,7 +50,6 @@ export async function POST(req: Request) {
     `Name: ${name}`,
     `Phone: ${phone}`,
     `Email: ${email || "(not provided)"}`,
-    `Best time to reach: ${bestTime || "(not specified)"}`,
     "",
     message ? `Message:\n${message}` : "(No message)",
   ].join("\n");
