@@ -28,7 +28,13 @@ export async function POST(req: Request) {
   const phone = clean(body.phone, 30);
   const email = clean(body.email, 120);
   const contactMethod = clean(body.contactMethod, 20);
-  const patientType = clean(body.patientType, 20);
+  const visitType = clean(body.visitType, 60);
+  const visitOther = clean(body.visitOther, 120);
+  const isEmergency = visitType === "Toothache or emergency";
+  const visitLabel =
+    visitType === "Something else" && visitOther
+      ? `Something else: ${visitOther}`
+      : visitType;
   const bestTime = clean(body.bestTime, 40);
   const message = clean(body.message, 1000);
 
@@ -39,19 +45,21 @@ export async function POST(req: Request) {
   const text = [
     "New appointment request from warnerdentalteam.com",
     "",
+    `VISIT FOR: ${visitLabel ? visitLabel.toUpperCase() : "(not specified)"}`,
     `PREFERS: ${contactMethod ? contactMethod.toUpperCase() : "(not specified)"}`,
     "",
     `Name: ${name}`,
     `Phone: ${phone}`,
     `Email: ${email || "(not provided)"}`,
-    `Patient: ${patientType || "(not specified)"}`,
     `Best time to reach: ${bestTime || "(not specified)"}`,
     "",
     message ? `Message:\n${message}` : "(No message)",
   ].join("\n");
 
   const subject =
+    (isEmergency ? "EMERGENCY — " : "") +
     `New appointment request: ${name}` +
+    (visitType && !isEmergency ? ` [${visitType}]` : "") +
     (contactMethod ? ` (prefers ${contactMethod.toLowerCase()})` : "");
 
   const res = await fetch("https://api.resend.com/emails", {
