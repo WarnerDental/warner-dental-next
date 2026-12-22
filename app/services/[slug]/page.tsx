@@ -8,14 +8,15 @@ import CTA from "@/components/CTA";
 // One template renders every service page (/services/braces, etc.).
 // Page text lives in lib/services.ts.
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const s = getService(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const s = getService(slug);
   if (!s) return {};
   return {
     title: s.title,
@@ -25,8 +26,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function ServicePage({ params }: Props) {
-  const s = getService(params.slug);
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const s = getService(slug);
   if (!s) notFound();
 
   const faqSchema = {
